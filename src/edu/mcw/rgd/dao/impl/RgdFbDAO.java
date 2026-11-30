@@ -14,6 +14,8 @@ import java.util.Date;
 import java.util.List;
 
 public class RgdFbDAO extends AbstractDAO {
+    // data source rgd_fb; the curation tool for user messages uses RgdFbCurationDAO, which runs on rgd_fb_prod.
+    // The SQL here is Postgres (dev branch); on the master branch it has to be Oracle.
     public DataSource getDataSource() throws Exception{
         return DataSourceFactory.getInstance().getRgdFbDataSource();
     }
