@@ -128,17 +128,6 @@ public class DataSourceFactory {
         return getDataSource("rgd_fb");
     }
 
-    /**
-     * Returns a DataSource object for the production rgd_fb database, used by RgdFbCurationDAO
-     * (curation tool for user messages and their answers): JNDI name jdbc/rgd_fb_prod, or bean rgd_fb_prodDataSource.
-     * The database behind it is set where the data source is defined (Tomcat or the spring config), not here.
-     * @return DataSource object
-     * @throws Exception
-     */
-    public DataSource getRgdFbProdDataSource() throws Exception{
-        return getDataSource("rgd_fb_prod");
-    }
-
     // /**
      // * Returns a textMining DataSource object
      // * @return
