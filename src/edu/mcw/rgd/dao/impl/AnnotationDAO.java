@@ -342,7 +342,7 @@ public class AnnotationDAO extends AbstractDAO {
                 "WHERE fa.annotated_object_rgd_id=? AND fai.term_acc \n" +
                 "IN('DOID:9004985', 'DOID:9008261','DOID:0050117', 'DOID:7', 'DOID:14566', 'DOID:9007801', 'DOID:9001878', \n" +
                 "        'DOID:9008231', 'DOID:9005463', 'DOID:9000298', 'DOID:0080015', 'DOID:0050155', 'DOID:9001349', \n" +
-                "        'DOID:225', 'DOID:9001600', 'DOID:9008231')";
+                "        'DOID:225', 'DOID:9001600', 'DOID:9008231')" + hidePrivate("fa.annotated_object_rgd_id");
 
 
         return executeAnnotationQuery(query, annotatedObjectRGDId);
@@ -858,7 +858,7 @@ public class AnnotationDAO extends AbstractDAO {
      * @throws Exception on spring framework dao failure
      */
     public List<Annotation> getAnnotations(int rgdId, String termAcc) throws Exception {
-        String query = "SELECT * FROM full_annot WHERE annotated_object_rgd_id=? AND term_acc=? ORDER BY term";
+        String query = "SELECT * FROM full_annot WHERE annotated_object_rgd_id=? AND term_acc=?" + hidePrivate("annotated_object_rgd_id") + " ORDER BY term";
         return executeAnnotationQuery(query, rgdId, termAcc);
     }
 
@@ -870,7 +870,7 @@ public class AnnotationDAO extends AbstractDAO {
      */
     public List<Annotation> getAnnotations(int rgdId) throws Exception {
         String query = "SELECT a.*,r.species_type_key FROM full_annot a,rgd_ids r "+
-                "WHERE annotated_object_rgd_id=? AND rgd_id=annotated_object_rgd_id "+
+                "WHERE annotated_object_rgd_id=? AND rgd_id=annotated_object_rgd_id "+ hidePrivate("annotated_object_rgd_id") +
                 "ORDER BY term";
         return executeAnnotationQuery(query, rgdId);
     }
@@ -895,7 +895,7 @@ public class AnnotationDAO extends AbstractDAO {
      * @throws Exception on spring framework dao failure
      */
     public List<StringMapQuery.MapPair> getAnnotationTermAccIds(int rgdId) throws Exception {
-        String query = "SELECT DISTINCT term_acc,term FROM full_annot WHERE annotated_object_rgd_id=?";
+        String query = "SELECT DISTINCT term_acc,term FROM full_annot WHERE annotated_object_rgd_id=?" + hidePrivate("annotated_object_rgd_id");
         StringMapQuery q = new StringMapQuery(this.getDataSource(), query);
         return execute(q, rgdId);
     }

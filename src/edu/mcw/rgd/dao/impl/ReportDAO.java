@@ -996,7 +996,7 @@ public class ReportDAO extends AbstractDAO {
             Map annotCounts = this.getAnnotationCounts(rgdIds);
 
             String query = "select g.* from strains g " +
-                    "where rgd_id in (" + Utils.buildInPhrase(rgdIds.keySet()) + ")";
+                    "where rgd_id in (" + Utils.buildInPhrase(rgdIds.keySet()) + ")" + hidePrivate("g.rgd_id");
 
             conn = this.getConnection();
 

@@ -279,7 +279,7 @@ public class AssociationDAO extends AbstractDAO {
         String query = "SELECT a.strain_key assoc_key,a.marker_type assoc_type,a.region_name assoc_subtype, "+
                 " s.rgd_id master_rgd_id,r.rgd_id detail_rgd_id,null creation_date,r.strain_symbol src_pipeline "+
                 "FROM rgd_strains_rgd a,strains s,strains r " +
-                "WHERE s.rgd_id=? AND s.strain_key=a.strain_key AND a.rgd_id=r.rgd_id "+
+                "WHERE s.rgd_id=? AND s.strain_key=a.strain_key AND a.rgd_id=r.rgd_id "+ hidePrivate("r.rgd_id") +
                 "ORDER BY a.region_name,a.marker_type";
 
         return getStrain2ObjectAssociations(strainRgdId, query);
@@ -374,7 +374,7 @@ public class AssociationDAO extends AbstractDAO {
 
         String query = "SELECT s.*, r.species_type_key "
             +"FROM strains s, rgd_ids r, rgd_qtl_strain qs, qtls q "
-            +"WHERE r.rgd_id=s.rgd_id AND s.strain_key=qs.strain_key AND q.qtl_key=qs.qtl_key AND q.rgd_id=?";
+            +"WHERE r.rgd_id=s.rgd_id AND s.strain_key=qs.strain_key AND q.qtl_key=qs.qtl_key AND q.rgd_id=?" + hidePrivate("s.rgd_id");
         StrainQuery gq = new StrainQuery(this.getDataSource(), query);
         gq.declareParameter(new SqlParameter(Types.INTEGER));
         gq.compile();

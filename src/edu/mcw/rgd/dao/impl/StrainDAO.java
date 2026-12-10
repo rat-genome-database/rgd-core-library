@@ -39,7 +39,7 @@ public class StrainDAO extends AbstractDAO {
      */
     public List<Strain> getAssociatedStrains(int associatedObjectRgdId) throws Exception {
         String query = "select s.*, ri.species_type_key from rgd_strains_rgd rsr, strains s, rgd_ids ri\n" +
-                "where rsr.rgd_id=? and rsr.strain_key=s.strain_key and s.rgd_id = ri.rgd_id";
+                "where rsr.rgd_id=? and rsr.strain_key=s.strain_key and s.rgd_id = ri.rgd_id" + hidePrivate("s.rgd_id");
         return executeStrainQuery(query, associatedObjectRgdId);
     }
 
@@ -52,13 +52,13 @@ public class StrainDAO extends AbstractDAO {
     public List<Strain> getStrainsByType(String strainType) throws Exception {
 
         String query = "select s.*, ri.SPECIES_TYPE_KEY from STRAINS s, RGD_IDS ri\n" +
-                "where strain_type_name_lc=? and s.rgd_id = ri.rgd_id";
+                "where strain_type_name_lc=? and s.rgd_id = ri.rgd_id" + hidePrivate("s.rgd_id");
         return executeStrainQuery(query, strainType.toLowerCase());
 
     }
 
     public int getStrainRgdIdByTaglessStrainSymbol(String taglessSymbol) throws Exception {
-        String sql = "select s.*, ri.species_type_key from strains s, rgd_ids ri where s.rgd_id = ri.rgd_id and s.tagless_strain_symbol=?";
+        String sql = "select s.*, ri.species_type_key from strains s, rgd_ids ri where s.rgd_id = ri.rgd_id and s.tagless_strain_symbol=?" + hidePrivate("s.rgd_id");
         List<Strain> strains = executeStrainQuery(sql,taglessSymbol);
         if (strains.isEmpty())
             return 0;
@@ -172,7 +172,7 @@ public class StrainDAO extends AbstractDAO {
      * @deprecated Exceptions should not be used as substitute for normal flow logic; NULL should be returned instead
      */
     public Strain getStrain(int rgdId) throws Exception {
-        String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r where r.RGD_ID=s.RGD_ID and r.RGD_ID=?";
+        String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r where r.RGD_ID=s.RGD_ID and r.RGD_ID=?" + hidePrivate("s.rgd_id");
         List<Strain> strains = executeStrainQuery(query, rgdId);
         if (strains.size() == 0) {
             throw new StrainDAOException("Strain RGD:" + rgdId + " not found");
@@ -189,7 +189,7 @@ public class StrainDAO extends AbstractDAO {
     public List<Strain> getStrains(List<Integer> rgdIdsList) throws Exception {
         String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r "+
                 "where r.RGD_ID=s.RGD_ID "+
-                "and r.RGD_ID in ("+Utils.buildInPhrase(rgdIdsList)+")";
+                "and r.RGD_ID in ("+Utils.buildInPhrase(rgdIdsList)+")" + hidePrivate("s.rgd_id");
         return executeStrainQuery(query);
     }
 
@@ -200,7 +200,7 @@ public class StrainDAO extends AbstractDAO {
      * @throws Exception when something really bad happens in spring framework
      */
     public Strain getStrainByKey(int strainKey) throws Exception {
-        String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r WHERE r.rgd_id=s.rgd_id AND s.strain_key=?";
+        String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r WHERE r.rgd_id=s.rgd_id AND s.strain_key=?" + hidePrivate("s.rgd_id");
         List<Strain> strains = executeStrainQuery(query, strainKey);
         return strains.size()==0 ? null : strains.get(0);
     }
@@ -376,7 +376,7 @@ public class StrainDAO extends AbstractDAO {
     }
     public List<Strain> getStrainsByGroupId(int strain_group_id,int speciesTypeKey) throws Exception {
         String sql= "select s.*, ? as species_type_key from STRAINS s,ont_terms o,PHENOMINER_STRAIN_GROUP p "+
-                "where p.strain_group_id=? and p.strain_ont_id = o.term_acc and s.STRAIN_SYMBOL = o.term";
+                "where p.strain_group_id=? and p.strain_ont_id = o.term_acc and s.STRAIN_SYMBOL = o.term" + hidePrivate("s.rgd_id");
 
         return executeStrainQuery(sql, speciesTypeKey,strain_group_id);
     }
@@ -438,7 +438,7 @@ public class StrainDAO extends AbstractDAO {
     public List<Strain> getStrainsBySymbolAscSorted(List<Integer> rgdIdsList) throws Exception {
         String query = "SELECT s.*,r.species_type_key FROM strains s, rgd_ids r "+
                 "where r.RGD_ID=s.RGD_ID "+
-                "and r.RGD_ID in ("+Utils.buildInPhrase(rgdIdsList)+")"+"order by strain_symbol asc";
+                "and r.RGD_ID in ("+Utils.buildInPhrase(rgdIdsList)+")" + hidePrivate("s.rgd_id") + " order by strain_symbol asc";
         return executeStrainQuery(query);
     }
 
@@ -469,14 +469,14 @@ public class StrainDAO extends AbstractDAO {
 
     public Strain getStrainBySymbolNew(String strSymbol) throws Exception {
         String query = "SELECT s.*, r.species_type_key FROM strains s, rgd_ids r WHERE r.rgd_id=s.rgd_id " +
-                "AND s.strain_symbol_lc=?";
+                "AND s.strain_symbol_lc=?" + hidePrivate("s.rgd_id");
         List<Strain> strains = executeStrainQuery(query, strSymbol.toLowerCase());
         return strains.size()==0 ? null : strains.get(0);
     }
     //    returns strain rgdId based on the taglessSymbol
 //    @param taglessSymbol can be given in any string format. It converts to lower case by default
     public int getStrainRgdIdByTaglessStrainSymbolNew(String taglessSymbol) throws Exception {
-        String sql = "select s.*, ri.species_type_key from strains s, rgd_ids ri where s.rgd_id = ri.rgd_id and lower(s.tagless_strain_symbol)=?";
+        String sql = "select s.*, ri.species_type_key from strains s, rgd_ids ri where s.rgd_id = ri.rgd_id and lower(s.tagless_strain_symbol)=?" + hidePrivate("s.rgd_id");
         List<Strain> strains = executeStrainQuery(sql,taglessSymbol.toLowerCase());
         if (strains.isEmpty())
             return 0;

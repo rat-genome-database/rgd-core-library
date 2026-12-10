@@ -26,8 +26,7 @@ public class SslpsAlleleDAO extends AbstractDAO {
             SELECT s.strain_symbol, s.rgd_id, size1, size2, sa.notes, sa.allele_key, sa.sslp_key, sa.strain_key
             FROM sslps_alleles sa, strains s
             WHERE sa.strain_key=s.strain_key AND sa.sslp_key=?
-            ORDER BY s.strain_symbol_lc
-            """;
+            """ + hidePrivate("s.rgd_id") + " ORDER BY s.strain_symbol_lc";
 
         SSLPSAlleleQuery q = new SSLPSAlleleQuery(this.getDataSource(), query);
         return execute(q, sslpKey);

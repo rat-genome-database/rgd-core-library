@@ -412,4 +412,20 @@ public class AbstractDAO implements DAO {
 //         return count;
 //     }
 
+
+    /**
+     * SQL condition hiding objects whose status is PRIVATE (RGDD-2888) everywhere except on curation
+     * servers (RgdContext.isCurator), where curators still need to see them. Append to a WHERE clause.
+     * @param rgdIdColumn the column holding the object's RGD ID, e.g. "s.rgd_id"
+     */
+    public static String hidePrivate(String rgdIdColumn) {
+        try {
+            if (edu.mcw.rgd.services.RgdContext.isCurator()) {
+                return "";
+            }
+        } catch (Exception ignored) {
+        }
+        return " AND NOT EXISTS (SELECT 1 FROM rgd_ids private_ids WHERE private_ids.rgd_id=" + rgdIdColumn
+                + " AND private_ids.object_status='PRIVATE') ";
+    }
 }
